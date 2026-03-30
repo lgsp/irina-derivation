@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dérivation — Première</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,900;1,300&family=JetBrains+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="lock-screen">
+    <div class="lock-card">
+        <div class="lc-badge">Accès Protégé</div>
+        <h2>Dérivation</h2>
+        <p>Veuillez saisir le code pour accéder aux outils de calcul.</p>
+        <input type="password" id="password-input" placeholder="Code secret...">
+        <button onclick="checkPassword()">Déverrouiller</button>
+        <p id="error-message" style="color:var(--red); display:none; margin-top:1rem; font-size:0.8rem;">Code incorrect.</p>
+    </div>
+</div>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-links">
+            <a href="#taux">01 Taux de variation</a>
+            <a href="#nombre-derive">02 Nombre dérivé</a>
+            <a href="#tangente">03 Tangente</a>
+            <a href="#fonctions">04 Fonctions dérivées</a>
+            <a href="#operations">05 Opérations</a>
+            <a href="#valabs">06 Valeur absolue</a>
+            <a href="#demos">07 Démonstrations</a>
+            <a href="#algo">08 Algorithme</a>
+            <a href="#qcm">09 QCM</a>
+            <a href="#contact">10 Contact</a>
+        </div>
+    </div>
+</nav>
+<!-- ══════════════ HERO ══════════════ -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Première · Mathématiques · Analyse</div>
+    <h1>Déri&shy;vation</h1>
+    <p class="hero-sub">
+      Conformément au <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe632annexe1063168pdf-84156.pdf" target="_blank" rel="noopener noreferrer">programme officiel</a>
+    </p>
+  </div>
+  <div class="hero-divider"></div>
+
+</div>
+
+<main id="app-content">
+<!-- ══════════════ 01 — TAUX DE VARIATION ══════════════ -->
+<div class="section fi" id="taux">
+  <span class="sec-label">01 — Point de vue local</span>
+  <h2>Taux de variation &amp; sécantes</h2>
+
+  <p>Soit \(f\) une fonction définie sur un intervalle \(I\), et \(a \in I\). Le <strong>taux de variation</strong> de \(f\) entre \(a\) et \(a+h\) (avec \(h \neq 0\)) est :</p>
+  <div class="formula acc">\[\tau(h) = \frac{f(a+h) - f(a)}{h}\]</div>
+  <p>C'est la pente de la <strong>droite sécante</strong> passant par les points \(\big(a,\,f(a)\big)\) et \(\big(a+h,\,f(a+h)\big)\).</p>
+
+  <div class="card" data-label="Interprétation">
+    <p style="margin:0">En physique, si \(f(t)\) est la position, alors \(\tau(h)\) est la <strong>vitesse moyenne</strong> entre \(t=a\) et \(t=a+h\). En économie, c'est un <strong>taux de variation relatif</strong>.</p>
+  </div>
+
+  <h3>Outil — Sécantes et taux de variation</h3>
+  <p>Déplace \(a\) et fais varier \(h\) pour observer comment la sécante approche la tangente quand \(h \to 0\).</p>
+
+  <div class="ctrls">
+    <div class="cg"><label>Fonction :</label>
+      <select id="fn-sel" onchange="drawSecante()" style="font-family:var(--mono);font-size:.78rem;padding:5px 10px;border:1.5px solid var(--ink);background:var(--w);cursor:pointer;">
+        <option value="x2">x²</option>
+        <option value="x3">x³</option>
+        <option value="inv">1/x</option>
+        <option value="sqrt">√x</option>
+        <option value="custom">2x²−3x+1</option>
+      </select>
+    </div>
+    <div class="cg"><label>a =</label><input type="range" id="pt-a" min="-3" max="3" value="1" step=".1"><span class="val" id="pt-a-v">1.0</span></div>
+    <div class="cg"><label>h =</label><input type="range" id="pt-h" min="-3" max="3" value="1.5" step=".05"><span class="val" id="pt-h-v">1.50</span></div>
+  </div>
+  <div class="cvs-wrap"><canvas id="c-sec" width="640" height="360"></canvas></div>
+  <div id="sec-res"></div>
+</div>
+
+<!-- ══════════════ 02 — NOMBRE DÉRIVÉ ══════════════ -->
+<div class="section fi" id="nombre-derive">
+  <span class="sec-label">02 — Limite du taux de variation</span>
+  <h2>Nombre dérivé en un point</h2>
+
+  <div class="card acc" data-label="Définition">
+    <p>Si le taux de variation \(\dfrac{f(a+h)-f(a)}{h}\) tend vers une limite finie quand \(h \to 0\), on dit que \(f\) est <strong>dérivable en \(a\)</strong>. Cette limite est le <strong>nombre dérivé</strong> de \(f\) en \(a\), noté \(f'(a)\) :</p>
+    <div class="formula acc">\[f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}\]</div>
+  </div>
+
+  <h3>Interprétations</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0">
+    <div class="card" data-label="Géométrique">
+      <p style="margin:0">\(f'(a)\) = pente de la tangente à la courbe de \(f\) au point d'abscisse \(a\).</p>
+    </div>
+    <div class="card blue" data-label="Physique">
+      <p style="margin:0">\(f'(t)\) = vitesse instantanée si \(f(t)\) est la position au temps \(t\).</p>
+    </div>
+    <div class="card" data-label="Économie">
+      <p style="margin:0">\(C'(q)\) = coût marginal — coût de production d'une unité supplémentaire.</p>
+    </div>
+  </div>
+
+  <h3>Convergence du taux de variation vers \(f'(a)\)</h3>
+  <div class="ctrls">
+    <div class="cg"><label>Fonction :</label>
+      <select id="fn-sel2" onchange="updateConvergence()" style="font-family:var(--mono);font-size:.78rem;padding:5px 10px;border:1.5px solid var(--ink);background:var(--w);cursor:pointer;">
+        <option value="x2">f(x) = x²</option>
+        <option value="x3">f(x) = x³</option>
+        <option value="inv">f(x) = 1/x</option>
+        <option value="custom">f(x) = 2x²−3x+1</option>
+      </select>
+    </div>
+    <div class="cg"><label>a =</label><input type="range" id="cv-a" min="-3" max="3" value="2" step=".5"><span class="val" id="cv-a-v">2.0</span></div>
+  </div>
+  <div id="conv-table"></div>
+</div>
+
+<!-- ══════════════ 03 — TANGENTE ══════════════ -->
+<div class="section fi" id="tangente">
+  <span class="sec-label">03 — Limite des sécantes</span>
+  <h2>Tangente en un point</h2>
+
+  <div class="card acc" data-label="Théorème — Équation de la tangente">
+    <p>La tangente à la courbe représentative de \(f\) au point d'abscisse \(a\) a pour équation :</p>
+    <div class="formula acc">\[y = f(a) + f'(a)(x - a)\]</div>
+    <p style="margin:0">C'est la droite de pente \(f'(a)\) passant par \(\big(a,\,f(a)\big)\).</p>
+  </div>
+
+  <h3>Démonstration</h3>
+  <div class="card" data-label="Preuve">
+    <p>La sécante par \(\big(a,f(a)\big)\) et \(\big(a+h,f(a+h)\big)\) a pour équation \(y = f(a) + \tau(h)(x-a)\).</p>
+    <p>Quand \(h \to 0\), \(\tau(h) \to f'(a)\), donc l'équation de la sécante tend vers :</p>
+    <div class="formula">\[y = f(a) + f'(a)(x-a) \qquad \blacksquare\]</div>
+  </div>
+
+  <h3>Outil — Tangente interactive</h3>
+  <div class="ctrls">
+    <div class="cg"><label>Fonction :</label>
+      <select id="fn-tan" onchange="drawTangente()" style="font-family:var(--mono);font-size:.78rem;padding:5px 10px;border:1.5px solid var(--ink);background:var(--w);cursor:pointer;">
+        <option value="x2">x²</option>
+        <option value="x3">x³</option>
+        <option value="inv">1/x</option>
+        <option value="sqrt">√x</option>
+        <option value="custom">2x²−3x+1</option>
+      </select>
+    </div>
+    <div class="cg"><label>a =</label><input type="range" id="tan-a" min="-3" max="4" value="1" step=".1"><span class="val" id="tan-a-v">1.0</span></div>
+    <div class="cg">
+      <button class="btn" id="show-sec-btn" onclick="toggleSec()">Afficher sécantes</button>
+    </div>
+  </div>
+  <div class="cvs-wrap"><canvas id="c-tan" width="640" height="380"></canvas></div>
+  <div id="tan-res"></div>
+</div>
+
+<!-- ══════════════ 04 — FONCTIONS DÉRIVÉES ══════════════ -->
+<div class="section fi" id="fonctions">
+  <span class="sec-label">04 — Point de vue global</span>
+  <h2>Fonctions dérivées de référence</h2>
+
+  <table class="dtable">
+    <thead><tr><th>Fonction \(f(x)\)</th><th>Dérivée \(f'(x)\)</th><th>Domaine de dérivabilité</th></tr></thead>
+    <tbody>
+      <tr><td>\(k\) (constante)</td><td>\(0\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>\(x^n\), \(n \in \mathbb{Z}\)</td><td>\(nx^{n-1}\)</td><td>\(\mathbb{R}\) si \(n \geq 1\) ; \(\mathbb{R}^*\) si \(n \leq -1\)</td></tr>
+      <tr><td>\(x^2\)</td><td>\(2x\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>\(x^3\)</td><td>\(3x^2\)</td><td>\(\mathbb{R}\)</td></tr>
+      <tr><td>\(\dfrac{1}{x}\)</td><td>\(-\dfrac{1}{x^2}\)</td><td>\(\mathbb{R}^* = ]-\infty;0[\,\cup\,]0;+\infty[\)</td></tr>
+      <tr><td>\(\sqrt{x}\)</td><td>\(\dfrac{1}{2\sqrt{x}}\)</td><td>\(]0;+\infty[\) (non dérivable en 0)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Démonstration — Dérivée de \(x^2\)</h3>
+  <div class="card" data-label="Preuve par définition">
+    <div class="formula">\[\frac{(a+h)^2 - a^2}{h} = \frac{a^2+2ah+h^2-a^2}{h} = \frac{2ah+h^2}{h} = 2a+h\]</div>
+    <p style="margin:0">Quand \(h \to 0\), \(2a+h \to 2a\). Donc \((x^2)' = 2x\). \(\blacksquare\)</p>
+  </div>
+
+  <h3>Démonstration — Dérivée de \(1/x\)</h3>
+  <div class="card blue" data-label="Preuve par définition">
+    <div class="formula blue">\[\frac{\frac{1}{a+h}-\frac{1}{a}}{h} = \frac{a-(a+h)}{h\cdot a(a+h)} = \frac{-h}{h\cdot a(a+h)} = \frac{-1}{a(a+h)}\]</div>
+    <p style="margin:0">Quand \(h \to 0\), \(\dfrac{-1}{a(a+h)} \to \dfrac{-1}{a^2}\). Donc \(\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}\). \(\blacksquare\)</p>
+  </div>
+
+  <h3>Visualisation — Courbe et sa dérivée</h3>
+  <div class="ctrls">
+    <div class="cg"><label>Fonction :</label>
+      <select id="fn-derv" onchange="drawDerivee()" style="font-family:var(--mono);font-size:.78rem;padding:5px 10px;border:1.5px solid var(--ink);background:var(--w);cursor:pointer;">
+        <option value="x2">x²</option>
+        <option value="x3">x³</option>
+        <option value="custom">2x²−3x+1</option>
+        <option value="cubic">x³−3x</option>
+      </select>
+    </div>
+  </div>
+  <div class="cvs-wrap"><canvas id="c-derv" width="640" height="360"></canvas></div>
+</div>
+
+<!-- ══════════════ 05 — OPÉRATIONS ══════════════ -->
+<div class="section fi" id="operations">
+  <span class="sec-label">05 — Calcul de dérivées</span>
+  <h2>Règles opératoires</h2>
+
+  <table class="dtable">
+    <thead><tr><th>Opération</th><th>Règle de dérivation</th></tr></thead>
+    <tbody>
+      <tr><td>\(u + v\)</td><td>\(u' + v'\)</td></tr>
+      <tr><td>\(ku\) (\(k\) constante)</td><td>\(ku'\)</td></tr>
+      <tr><td>\(u \cdot v\)</td><td>\(u'v + uv'\)</td></tr>
+      <tr><td>\(\dfrac{1}{v}\)</td><td>\(-\dfrac{v'}{v^2}\)</td></tr>
+      <tr><td>\(\dfrac{u}{v}\)</td><td>\(\dfrac{u'v - uv'}{v^2}\)</td></tr>
+      <tr><td>\(g(ax+b)\)</td><td>\(a \cdot g'(ax+b)\)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Démonstration — Dérivée d'un produit</h3>
+  <div class="card acc" data-label="Preuve">
+    <p>Soit \(p(x)=u(x)\cdot v(x)\). Le taux de variation :</p>
+    <div class="formula acc">\[\frac{u(a+h)v(a+h)-u(a)v(a)}{h}\]</div>
+    <p>On ajoute et soustrait \(u(a+h)v(a)\) au numérateur :</p>
+    <div class="formula acc">\[= \frac{[u(a+h)-u(a)]v(a)}{h} + u(a+h)\cdot\frac{v(a+h)-v(a)}{h}\]</div>
+    <p style="margin:0">Quand \(h\to 0\) : premier terme \(\to u'(a)v(a)\), second terme \(\to u(a)v'(a)\) (car \(u(a+h)\to u(a)\) par continuité). D'où \(p'(a)=u'(a)v(a)+u(a)v'(a)\). \(\blacksquare\)</p>
+  </div>
+
+  <h3>Outil — Calculateur de dérivée</h3>
+  <p>Choisir une famille de fonction et obtenir la dérivée étape par étape :</p>
+  <div class="ctrls" id="op-btns">
+    <button class="btn on" id="op-poly" onclick="setOp('poly')">Polynôme</button>
+    <button class="btn" id="op-prod" onclick="setOp('prod')">Produit</button>
+    <button class="btn" id="op-quot" onclick="setOp('quot')">Quotient</button>
+    <button class="btn" id="op-comp" onclick="setOp('comp')">g(ax+b)</button>
+  </div>
+
+  <div id="op-poly-div">
+    <div class="ctrls">
+      <div class="cg"><label>a₃ =</label><input type="range" id="op-a3" min="-3" max="3" value="0" step="1"><span class="val" id="op-a3-v">0</span></div>
+      <div class="cg"><label>a₂ =</label><input type="range" id="op-a2" min="-5" max="5" value="2" step="1"><span class="val" id="op-a2-v">2</span></div>
+      <div class="cg"><label>a₁ =</label><input type="range" id="op-a1" min="-5" max="5" value="-3" step="1"><span class="val" id="op-a1-v">−3</span></div>
+      <div class="cg"><label>a₀ =</label><input type="range" id="op-a0" min="-8" max="8" value="1" step="1"><span class="val" id="op-a0-v">1</span></div>
+    </div>
+    <div id="poly-res"></div>
+  </div>
+
+  <div id="op-prod-div" style="display:none">
+    <p style="font-size:.9rem;color:var(--mid)">Calcule \((u \cdot v)'\) avec \(u = x^p\) et \(v = x^q\)</p>
+    <div class="ctrls">
+      <div class="cg"><label>p =</label><input type="range" id="op-p" min="1" max="5" value="2" step="1"><span class="val" id="op-p-v">2</span></div>
+      <div class="cg"><label>q =</label><input type="range" id="op-q" min="1" max="5" value="3" step="1"><span class="val" id="op-q-v">3</span></div>
+    </div>
+    <div id="prod-res"></div>
+  </div>
+
+  <div id="op-quot-div" style="display:none">
+    <p style="font-size:.9rem;color:var(--mid)">Calcule \(\left(\dfrac{1}{x^n}\right)'\)</p>
+    <div class="ctrls">
+      <div class="cg"><label>n =</label><input type="range" id="op-n" min="1" max="5" value="2" step="1"><span class="val" id="op-n-v">2</span></div>
+    </div>
+    <div id="quot-res"></div>
+  </div>
+
+  <div id="op-comp-div" style="display:none">
+    <p style="font-size:.9rem;color:var(--mid)">Calcule \((g(ax+b))'\) avec \(g = x^n\)</p>
+    <div class="ctrls">
+      <div class="cg"><label>n =</label><input type="range" id="op-cn" min="2" max="5" value="2" step="1"><span class="val" id="op-cn-v">2</span></div>
+      <div class="cg"><label>a =</label><input type="range" id="op-ca" min="-4" max="4" value="3" step="1"><span class="val" id="op-ca-v">3</span></div>
+      <div class="cg"><label>b =</label><input type="range" id="op-cb" min="-4" max="4" value="-2" step="1"><span class="val" id="op-cb-v">−2</span></div>
+    </div>
+    <div id="comp-res"></div>
+  </div>
+</div>
+
+<!-- ══════════════ 06 — VALEUR ABSOLUE ══════════════ -->
+<div class="section fi" id="valabs">
+  <span class="sec-label">06 — Dérivabilité en 0</span>
+  <h2>La fonction valeur absolue</h2>
+
+  <p>La fonction \(f(x) = |x|\) est définie sur \(\mathbb{R}\) par :</p>
+  <div class="formula">\[|x| = \begin{cases} x & \text{si } x \geq 0 \\ -x & \text{si } x < 0 \end{cases}\]</div>
+
+  <div class="card red" data-label="Théorème — Non dérivabilité en 0">
+    <p>La fonction \(x \mapsto |x|\) n'est <strong>pas dérivable en 0</strong>.</p>
+    <p><strong>Preuve :</strong> On calcule les limites à droite et à gauche du taux de variation :</p>
+    <div class="formula red">\[\lim_{h \to 0^+} \frac{|h| - 0}{h} = \lim_{h \to 0^+} \frac{h}{h} = +1\]</div>
+    <div class="formula red">\[\lim_{h \to 0^-} \frac{|h| - 0}{h} = \lim_{h \to 0^-} \frac{-h}{h} = -1\]</div>
+    <p style="margin:0">Les deux limites sont différentes : le taux de variation n'a pas de limite en 0. Donc \(|x|\) n'est pas dérivable en 0. \(\blacksquare\) On observe un <strong>angle</strong> (ou « coin ») sur la courbe en \(x=0\).</p>
+  </div>
+
+  <div class="cvs-wrap"><canvas id="c-abs" width="540" height="300"></canvas></div>
+
+  <div class="card" data-label="Dérivabilité sur ℝ*">
+    <p style="margin:0">Sur \(]0;+\infty[\), \(|x|=x\) donc \(|x|'=1\). Sur \(]-\infty;0[\), \(|x|=-x\) donc \(|x|'=-1\). En dehors de 0, la dérivée est \(\text{sgn}(x)\) (signe de \(x\)).</p>
+  </div>
+
+  <h3>Même phénomène — \(\sqrt{x}\) non dérivable en 0</h3>
+  <div class="card blue" data-label="Preuve">
+    <div class="formula blue">\[\frac{\sqrt{h} - 0}{h} = \frac{1}{\sqrt{h}} \xrightarrow[h \to 0^+]{} +\infty\]</div>
+    <p style="margin:0">Le taux de variation tend vers \(+\infty\) : la tangente est <strong>verticale</strong> en 0, donc \(\sqrt{x}\) n'est pas dérivable en 0. \(\blacksquare\)</p>
+  </div>
+</div>
+
+<!-- ══════════════ 07 — DÉMONSTRATIONS ══════════════ -->
+<div class="section fi" id="demos">
+  <span class="sec-label">07 — Récapitulatif des démonstrations</span>
+  <h2>Toutes les preuves du chapitre</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0">
+    <div class="card acc" data-label="✓ Équation tangente">
+      <p style="margin:0;font-size:.9rem">Passage à la limite de l'équation de la sécante : \(y=f(a)+\tau(h)(x-a) \to y=f(a)+f'(a)(x-a)\).</p>
+    </div>
+    <div class="card blue" data-label="✓ (x²)' = 2x">
+      <p style="margin:0;font-size:.9rem">\(\tau(h)=2a+h \to 2a\) quand \(h\to0\).</p>
+    </div>
+    <div class="card blue" data-label="✓ (1/x)' = −1/x²">
+      <p style="margin:0;font-size:.9rem">\(\tau(h)=\frac{-1}{a(a+h)} \to \frac{-1}{a^2}\).</p>
+    </div>
+    <div class="card red" data-label="✓ |x| non dérivable en 0">
+      <p style="margin:0;font-size:.9rem">Limites à gauche et droite : \(-1 \neq +1\).</p>
+    </div>
+    <div class="card red" data-label="✓ √x non dérivable en 0">
+      <p style="margin:0;font-size:.9rem">\(\tau(h)=1/\sqrt{h} \to +\infty\) : tangente verticale.</p>
+    </div>
+    <div class="card acc" data-label="✓ Dérivée d'un produit">
+      <p style="margin:0;font-size:.9rem">\((uv)'=u'v+uv'\) par ajout/soustraction de \(u(a+h)v(a)\).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 08 — ALGORITHME ══════════════ -->
+<div class="section fi" id="algo">
+  <span class="sec-label">08 — Exemple d'algorithme</span>
+  <h2>Liste des pentes des sécantes</h2>
+
+  <p>Pour une fonction \(f\), un point \(a\) et un pas \(h\), on liste les coefficients directeurs des sécantes pour \(h, 2h, 3h, \ldots\)</p>
+
+  <div class="algo">ENTRÉES : f (fonction), a (point), h (pas initial), n (nombre de sécantes)
+TRAITEMENT :
+  Pour k allant de 1 à n :
+    x_k ← a + k·h
+    taux_k ← (f(x_k) − f(a)) / (k·h)
+    Afficher "h =", k·h, " → taux de variation =", taux_k
+FIN</div>
+
+  <h3>Simulation interactive</h3>
+  <div class="ctrls">
+    <div class="cg"><label>Fonction :</label>
+      <select id="alg-fn" onchange="runAlgo()" style="font-family:var(--mono);font-size:.78rem;padding:5px 10px;border:1.5px solid var(--ink);background:var(--w);cursor:pointer;">
+        <option value="x2">x²</option>
+        <option value="x3">x³</option>
+        <option value="inv">1/x</option>
+        <option value="custom">2x²−3x+1</option>
+      </select>
+    </div>
+    <div class="cg"><label>a =</label><input type="range" id="alg-a" min="-3" max="3" value="1" step=".5"><span class="val" id="alg-a-v">1.0</span></div>
+    <div class="cg"><label>h =</label><input type="range" id="alg-h" min=".05" max="1" value=".5" step=".05"><span class="val" id="alg-h-v">0.50</span></div>
+  </div>
+  <div id="algo-res"></div>
+</div>
+
+<!-- ══════════════ 09 — QCM ══════════════ -->
+<div class="section fi" id="qcm">
+  <span class="sec-label">09 — S'entraîner</span>
+  <h2>QCM interactif</h2>
+  <div class="qcm">
+    <div class="qcm-head">
+      <div class="timer" id="qcm-timer">00:00</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="tPause()" id="t-btn" style="padding:5px 12px;font-size:.65rem;background:transparent;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">⏸ Pause</button>
+        <button class="btn" onclick="tReset()" style="padding:5px 12px;font-size:.65rem;background:transparent;color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.2)">↺</button>
+      </div>
+      <div class="tgl-row">
+        <label class="tgl"><input type="checkbox" id="t-show" checked onchange="tShowTgl()"><span class="tgl-s"></span></label>
+        <span class="tgl-label">Chrono</span>
+      </div>
+      <div class="score-tag" id="q-score">Score : 0 / 0</div>
+    </div>
+    <div class="qcm-body" id="qcm-body"></div>
+    <div class="qcm-foot">
+      <button class="btn on" onclick="qNext()">Question suivante →</button>
+      <button class="btn" onclick="qShuffle()">↻ Nouveau QCM</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 10 — CONTACT ══════════════ -->
+<section id="contact" class="section">
+  <span class="sec-num">04</span>
+  <h2>Contact & Ressources</h2>
+  <div class="contact-grid">
+    <a href="https://forms.gle/JEVVRr9GfTMru5mM8" class="contact-card" target="_blank">
+        <div class="cc-icon">📋</div>
+        <div class="cc-text">
+          <strong>Formulaire</strong>
+          <span>Google Forms</span>
+        </div>
+    </a>
+    <a href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" class="contact-card" target="_blank">
+      <div class="cc-icon">👨‍👩‍👧</div>
+      <div class="cc-text">
+        <strong>Parents</strong>
+        <span>Calendly (15 min)</span>
+      </div>
+    </a>
+  </div>
+  <h3>QR Codes</h3>
+  <div class="qr-row">
+    <div class="qr-item"><img src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR"><div class="qr-lbl">Formulaire</div></div>
+    <div class="qr-item"><img src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR"><div class="qr-lbl">RDV Parents</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:var(--ink);color:rgba(255,255,255,.3);text-align:center;padding:22px;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;">
+  Dérivation · Première · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe632annexe1063168pdf-84156.pdf" target="_blank" rel="noopener noreferrer">Programme officiel 2021</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
